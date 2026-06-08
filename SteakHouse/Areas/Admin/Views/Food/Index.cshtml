@@ -1,0 +1,44 @@
+﻿@using SteakHouse.Models
+@model List<Food>
+<a asp-controller="Food" asp-action="Create" class="btn btn-primary">Create Food</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Price</th>
+            <th scope="col">Category</th>
+            <th scope="col">Image</th>
+            <th scope="col">Deleted Status</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach (Food food in Model)
+            {
+                <tr>
+                    <th scope="row">@food.Id</th>
+                    <td>@food.Name</td>
+                    <td>@food.Description</td>
+                    <td>@food.Price</td>
+                    <td>@food.Category.Name</td>
+                    <td> <img height="80px" width="80px" src="~/uploads/foods/@food.ImageUrl" /></td>
+                    <td>@food.IsDeleted</td>
+                    <td>
+                        @if (food.IsDeleted == true)
+                        {
+                            <form asp-controller="Food" asp-action="Restore" asp-route-id="@food.Id"><button type="submit" class="btn btn-success">Restore</button></form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Food" asp-action="Delete" asp-route-id="@food.Id"><button type="submit" class="btn btn-danger">Delete</button></form>
+                        }
+                    </td>
+                    <td><a asp-controller="Food" asp-action="Update" asp-route-id="@food.Id" class="btn btn-warning">Update</a></td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

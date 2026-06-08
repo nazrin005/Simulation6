@@ -1,0 +1,35 @@
+﻿@using SteakHouse.Models
+@model Food
+<!-- Menu section -->
+<section id="menu" class="parallax-section">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-offset-2 col-md-8 col-sm-offset-1 col-sm-10">
+                <div class="wow fadeInUp section-title" data-wow-delay="0.3s">
+                    <h2>Food Menu</h2>
+                    <h4>we have special menus</h4>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+                
+                @{
+                    <div class="media wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="media-object pull-left">
+                            <img src="~/uploads/foods/@Model.ImageUrl" class="img-responsive" alt="Food Menu">
+                                <span class="menu-price">$@Model.Price</span>
+                            </div>
+                            <div class="media-body">
+                                <h3 class="media-heading">@Model.Name</h3>
+                                <h4 class="media-heading">@Model.Category.Name</h4>
+                                <p>@Model.Description</p>
+                            </div>
+                        </div>
+                    }
+                
+                </div>
+
+            </div>
+        </div>
+    </section>
